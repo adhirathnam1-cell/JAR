@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR CONSTRUCTION — Engineering Excellence & Modern Architecture</title>
+    <meta name="description" content="AR Construction delivers exceptional residential, commercial, industrial, and turnkey construction solutions through quality craftsmanship and innovative engineering.">
+    <meta name="keywords" content="AR Construction, Construction Company, Residential Construction, Commercial Construction, Building Contractors, Civil Engineering Services, Home Construction, Turnkey Construction">
+
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="AR CONSTRUCTION — Building Your Vision. Creating Your Future.">
+    <meta property="og:description" content="Quality craftsmanship, innovative engineering, and on-time project delivery across residential, commercial, and industrial sectors.">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts: Montserrat & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Montserrat', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: '#10243A',
+                        charcoal: '#20252B',
+                        gold: {
+                            DEFAULT: '#C99A45',
+                            hover: '#B38736',
+                            light: '#F6F0E4'
+                        },
+                        surface: '#F4F5F7'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #20252B;
+            overflow-x: hidden;
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(16, 36, 58, 0.08);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+
+        #toast {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold/25 selection:text-navy">
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Architectural AR Construction Logo (Easily replaceable with official logo) -->
+                <a href="#home" class="flex items-center gap-3 group focus:outline-none" aria-label="AR Construction Home">
+                    <div class="w-11 h-11 rounded-lg bg-navy flex items-center justify-center text-gold shadow-md shadow-navy/20 group-hover:bg-charcoal transition-colors">
+                        <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 26L14 6L20 18"></path>
+                            <path d="M8 20H18"></path>
+                            <path d="M20 26V12H26C27.5 12 28.5 13 28.5 14.5C28.5 16 27.5 17 26 17H20"></path>
+                            <path d="M23 17L28 26"></path>
+                        </svg>
+                    </div>
+                    <div class="leading-none">
+                        <span class="font-display font-extrabold text-xl tracking-tight text-navy block">AR <span class="text-gold">CONSTRUCTION</span></span>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-slate-500 font-semibold block mt-1">Engineering &amp; Architecture</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-charcoal">
+                    <a href="#home" class="hover:text-gold transition-colors">Home</a>
+                    <a href="#about" class="hover:text-gold transition-colors">About Us</a>
+                    <a href="#services" class="hover:text-gold transition-colors">Services</a>
+                    <a href="#projects" class="hover:text-gold transition-colors">Projects</a>
+                    <a href="#process" class="hover:text-gold transition-colors">Our Process</a>
+                    <a href="#contact" class="hover:text-gold transition-colors">Contact Us</a>
+                </nav>
+
+                <!-- Prominent Get a Free Quote CTA -->
+                <div class="hidden lg:flex items-center">
+                    <a href="#contact" class="px-6 py-2.5 rounded-lg bg-navy text-white text-sm font-display font-bold tracking-wide hover:bg-gold hover:text-navy transition-all shadow-md shadow-navy/15">
+                        Get a Free Quote
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-lg bg-surface text-navy hover:bg-slate-200 focus:outline-none" aria-label="Toggle Menu" aria-expanded="false">
+                    <svg id="menu-open-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="menu-close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-charcoal hover:bg-surface">Home</a>
+            <a href="#about" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-charcoal hover:bg-surface">About Us</a>
+            <a href="#services" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-charcoal hover:bg-surface">Services</a>
+            <a href="#projects" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-charcoal hover:bg-surface">Projects</a>
+            <a href="#process" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-charcoal hover:bg-surface">Our Process</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-charcoal hover:bg-surface">Contact Us</a>
+            <div class="pt-2">
+                <a href="#contact" class="mobile-link block w-full text-center px-5 py-3.5 rounded-lg bg-navy text-white font-display font-bold hover:bg-gold hover:text-navy transition-colors">
+                    Get a Free Quote
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== HERO SECTION ==================== -->
+        <section id="home" class="relative min-h-[92vh] flex items-center pt-20 overflow-hidden bg-navy">
+            <!-- Background Photography with Subtle Dark Overlay -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1920&q=85"
+                     onerror="this.src='https://placehold.co/1920x1080/10243A/FFFFFF?text=AR+CONSTRUCTION'"
+                     alt="Modern Architectural Building Structure"
+                     class="w-full h-full object-cover object-center opacity-50">
+                <div class="absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/80 to-navy/40"></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-20 lg:py-28">
+                <div class="max-w-3xl reveal active">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-gold/40 text-gold text-xs font-display font-bold uppercase tracking-[0.18em] mb-7">
+                        <span class="w-2 h-2 rounded-full bg-gold"></span>
+                        Engineering Excellence &bull; Modern Architecture
+                    </div>
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1] mb-6 uppercase">
+                        Building Your Vision.<br>
+                        <span class="text-gold">Creating Your Future.</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl text-slate-200 leading-relaxed max-w-2xl mb-10 font-light">
+                        AR Construction delivers exceptional construction solutions through quality craftsmanship, innovative engineering, and a commitment to excellence.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                        <a href="#projects" class="px-8 py-4 rounded-lg bg-gold hover:bg-gold-hover text-navy font-display font-bold text-sm uppercase tracking-wider text-center transition-all shadow-xl shadow-black/20">
+                            Explore Our Projects
+                        </a>
+                        <a href="#contact" class="px-8 py-4 rounded-lg bg-white/10 hover:bg-white/20 border border-white/30 text-white font-display font-bold text-sm uppercase tracking-wider text-center transition-all backdrop-blur-sm">
+                            Get a Free Consultation
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== COMPANY INTRODUCTION / ABOUT US ==================== -->
+        <section id="about" class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                    <div class="lg:col-span-6 reveal">
+                        <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-100 aspect-[4/3]">
+                            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80"
+                                 onerror="this.src='https://placehold.co/1200x900/10243A/C99A45?text=Construction+Engineering'"
+                                 alt="AR Construction Engineering Team"
+                                 class="w-full h-full object-cover">
+                            <div class="absolute bottom-0 left-0 right-0 h-2 bg-gold"></div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 reveal">
+                        <span class="text-gold text-xs font-display font-bold uppercase tracking-[0.22em]">About AR Construction</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy mt-3 leading-tight uppercase">
+                            Building Trust.<br>Delivering Excellence.
+                        </h2>
+                        <p class="text-slate-600 text-base sm:text-lg leading-relaxed mt-5">
+                            At AR Construction, we believe every structure begins with a vision. Through thoughtful planning, skilled craftsmanship, and quality-driven execution, we transform ideas into lasting structures.
+                        </p>
+
+                        <!-- Highlighted Company Values -->
+                        <div class="grid sm:grid-cols-2 gap-4 mt-8 mb-8">
+                            <div class="p-4 rounded-xl bg-surface border-l-4 border-gold">
+                                <h3 class="font-display font-bold text-navy text-sm uppercase">Uncompromising Quality</h3>
+                                <p class="text-xs text-slate-600 mt-1">Certified materials and strict structural inspections at every milestone.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-surface border-l-4 border-navy">
+                                <h3 class="font-display font-bold text-navy text-sm uppercase">Safety &amp; Integrity</h3>
+                                <p class="text-xs text-slate-600 mt-1">Zero-compromise site safety protocols and transparent reporting.</p>
+                            </div>
+                        </div>
+
+                        <a href="#services" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-navy text-white font-display font-bold text-xs uppercase tracking-wider hover:bg-gold hover:text-navy transition-all">
+                            Learn More About Us <span>&rarr;</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== OUR SERVICES (9 EDITABLE CARDS) ==================== -->
+        <section id="services" class="py-24 bg-surface border-t border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-16 reveal">
+                    <span class="text-gold text-xs font-display font-bold uppercase tracking-[0.22em]">Our Services</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy mt-3 uppercase">
+                        End-to-End Construction Solutions
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg mt-3">
+                        Engineered for residential, commercial, and industrial excellence. All services below are modular and easy to update.
+                    </p>
+                </div>
+
+                <!-- Dynamic Services Grid -->
+                <div id="services-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+                    <!-- Rendered cleanly via JavaScript for easy editing -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== WHY CHOOSE AR CONSTRUCTION ==================== -->
+        <section class="py-24 bg-navy text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <span class="text-gold text-xs font-display font-bold uppercase tracking-[0.22em]">Our Strengths</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-3 uppercase">
+                        Why Clients Choose AR Construction
+                    </h2>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+                    <div class="p-6 rounded-xl bg-white/5 border border-white/10 hover:border-gold/50 transition-colors">
+                        <div class="w-10 h-10 rounded-lg bg-gold/20 text-gold flex items-center justify-center mb-4 font-display font-bold">01</div>
+                        <h3 class="font-display font-bold text-base mb-2">Quality Construction</h3>
+                        <p class="text-slate-300 text-xs leading-relaxed">Premium materials and precision engineering built to endure generations.</p>
+                    </div>
+                    <div class="p-6 rounded-xl bg-white/5 border border-white/10 hover:border-gold/50 transition-colors">
+                        <div class="w-10 h-10 rounded-lg bg-gold/20 text-gold flex items-center justify-center mb-4 font-display font-bold">02</div>
+                        <h3 class="font-display font-bold text-base mb-2">Experienced Professionals</h3>
+                        <p class="text-slate-300 text-xs leading-relaxed">Skilled architects, civil engineers, and certified site supervisors.</p>
+                    </div>
+                    <div class="p-6 rounded-xl bg-white/5 border border-white/10 hover:border-gold/50 transition-colors">
+                        <div class="w-10 h-10 rounded-lg bg-gold/20 text-gold flex items-center justify-center mb-4 font-display font-bold">03</div>
+                        <h3 class="font-display font-bold text-base mb-2">Transparent Communication</h3>
+                        <p class="text-slate-300 text-xs leading-relaxed">Clear milestones, honest budgets, and regular site progress updates.</p>
+                    </div>
+                    <div class="p-6 rounded-xl bg-white/5 border border-white/10 hover:border-gold/50 transition-colors">
+                        <div class="w-10 h-10 rounded-lg bg-gold/20 text-gold flex items-center justify-center mb-4 font-display font-bold">04</div>
+                        <h3 class="font-display font-bold text-base mb-2">Modern Techniques</h3>
+                        <p class="text-slate-300 text-xs leading-relaxed">Contemporary building methods and efficient structural planning.</p>
+                    </div>
+                    <div class="p-6 rounded-xl bg-white/5 border border-white/10 hover:border-gold/50 transition-colors">
+                        <div class="w-10 h-10 rounded-lg bg-gold/20 text-gold flex items-center justify-center mb-4 font-display font-bold">05</div>
+                        <h3 class="font-display font-bold text-base mb-2">On-Time Delivery</h3>
+                        <p class="text-slate-300 text-xs leading-relaxed">Disciplined scheduling to ensure every project hands over on time.</p>
+                    </div>
+                    <div class="p-6 rounded-xl bg-white/5 border border-white/10 hover:border-gold/50 transition-colors">
+                        <div class="w-10 h-10 rounded-lg bg-gold/20 text-gold flex items-center justify-center mb-4 font-display font-bold">06</div>
+                        <h3 class="font-display font-bold text-base mb-2">Cost-Effective Solutions</h3>
+                        <p class="text-slate-300 text-xs leading-relaxed">Smart value engineering without ever sacrificing structural integrity.</p>
+                    </div>
+                    <div class="p-6 rounded-xl bg-white/5 border border-white/10 hover:border-gold/50 transition-colors">
+                        <div class="w-10 h-10 rounded-lg bg-gold/20 text-gold flex items-center justify-center mb-4 font-display font-bold">07</div>
+                        <h3 class="font-display font-bold text-base mb-2">Customer-Focused</h3>
+                        <p class="text-slate-300 text-xs leading-relaxed">Tailored execution centered around your functional and aesthetic goals.</p>
+                    </div>
+                    <div class="p-6 rounded-xl bg-white/5 border border-white/10 hover:border-gold/50 transition-colors">
+                        <div class="w-10 h-10 rounded-lg bg-gold/20 text-gold flex items-center justify-center mb-4 font-display font-bold">08</div>
+                        <h3 class="font-display font-bold text-base mb-2">Attention to Detail</h3>
+                        <p class="text-slate-300 text-xs leading-relaxed">Meticulous finishing standards across every interior and exterior surface.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FEATURED PROJECTS WITH FILTERING ==================== -->
+        <section id="projects" class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+                    <div>
+                        <span class="text-gold text-xs font-display font-bold uppercase tracking-[0.22em]">Featured Portfolio</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy mt-2 uppercase">Sample Projects</h2>
+                        <p class="text-xs text-slate-500 mt-1">Note: Placeholder sample content shown until official AR Construction projects are added.</p>
+                    </div>
+
+                    <!-- Category Filters -->
+                    <div id="project-filters" class="flex flex-wrap gap-2">
+                        <button data-filter="All" class="filter-btn active px-4 py-2 rounded-lg text-xs font-display font-bold uppercase bg-navy text-white transition-colors">All</button>
+                        <button data-filter="Residential" class="filter-btn px-4 py-2 rounded-lg text-xs font-display font-bold uppercase bg-surface text-charcoal hover:bg-slate-200 transition-colors">Residential</button>
+                        <button data-filter="Commercial" class="filter-btn px-4 py-2 rounded-lg text-xs font-display font-bold uppercase bg-surface text-charcoal hover:bg-slate-200 transition-colors">Commercial</button>
+                        <button data-filter="Industrial" class="filter-btn px-4 py-2 rounded-lg text-xs font-display font-bold uppercase bg-surface text-charcoal hover:bg-slate-200 transition-colors">Industrial</button>
+                        <button data-filter="Renovation" class="filter-btn px-4 py-2 rounded-lg text-xs font-display font-bold uppercase bg-surface text-charcoal hover:bg-slate-200 transition-colors">Renovation</button>
+                        <button data-filter="Interior" class="filter-btn px-4 py-2 rounded-lg text-xs font-display font-bold uppercase bg-surface text-charcoal hover:bg-slate-200 transition-colors">Interior</button>
+                    </div>
+                </div>
+
+                <!-- Projects Grid -->
+                <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== OUR CONSTRUCTION PROCESS (7 STEPS) ==================== -->
+        <section id="process" class="py-24 bg-surface border-t border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <span class="text-gold text-xs font-display font-bold uppercase tracking-[0.22em]">How We Work</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy mt-2 uppercase">Our Construction Process</h2>
+                </div>
+
+                <!-- Horizontal on Desktop, Vertical on Mobile -->
+                <div class="grid grid-cols-1 md:grid-cols-7 gap-4 reveal">
+                    <div class="relative p-5 rounded-xl bg-white border border-slate-200 shadow-sm text-center">
+                        <span class="inline-flex w-10 h-10 rounded-full bg-navy text-gold font-display font-extrabold text-sm items-center justify-center mb-3">01</span>
+                        <h3 class="font-display font-bold text-xs uppercase text-navy">Consultation</h3>
+                        <p class="text-[11px] text-slate-500 mt-1">Requirement analysis</p>
+                    </div>
+                    <div class="relative p-5 rounded-xl bg-white border border-slate-200 shadow-sm text-center">
+                        <span class="inline-flex w-10 h-10 rounded-full bg-navy text-gold font-display font-extrabold text-sm items-center justify-center mb-3">02</span>
+                        <h3 class="font-display font-bold text-xs uppercase text-navy">Site Visit</h3>
+                        <p class="text-[11px] text-slate-500 mt-1">Soil &amp; site assessment</p>
+                    </div>
+                    <div class="relative p-5 rounded-xl bg-white border border-slate-200 shadow-sm text-center">
+                        <span class="inline-flex w-10 h-10 rounded-full bg-navy text-gold font-display font-extrabold text-sm items-center justify-center mb-3">03</span>
+                        <h3 class="font-display font-bold text-xs uppercase text-navy">Planning</h3>
+                        <p class="text-[11px] text-slate-500 mt-1">Architectural design</p>
+                    </div>
+                    <div class="relative p-5 rounded-xl bg-white border border-slate-200 shadow-sm text-center">
+                        <span class="inline-flex w-10 h-10 rounded-full bg-navy text-gold font-display font-extrabold text-sm items-center justify-center mb-3">04</span>
+                        <h3 class="font-display font-bold text-xs uppercase text-navy">Estimation</h3>
+                        <p class="text-[11px] text-slate-500 mt-1">Budget &amp; approval</p>
+                    </div>
+                    <div class="relative p-5 rounded-xl bg-white border border-slate-200 shadow-sm text-center">
+                        <span class="inline-flex w-10 h-10 rounded-full bg-navy text-gold font-display font-extrabold text-sm items-center justify-center mb-3">05</span>
+                        <h3 class="font-display font-bold text-xs uppercase text-navy">Execution</h3>
+                        <p class="text-[11px] text-slate-500 mt-1">Active construction</p>
+                    </div>
+                    <div class="relative p-5 rounded-xl bg-white border border-slate-200 shadow-sm text-center">
+                        <span class="inline-flex w-10 h-10 rounded-full bg-navy text-gold font-display font-extrabold text-sm items-center justify-center mb-3">06</span>
+                        <h3 class="font-display font-bold text-xs uppercase text-navy">Inspection</h3>
+                        <p class="text-[11px] text-slate-500 mt-1">Quality assurance</p>
+                    </div>
+                    <div class="relative p-5 rounded-xl bg-navy text-white shadow-md text-center">
+                        <span class="inline-flex w-10 h-10 rounded-full bg-gold text-navy font-display font-extrabold text-sm items-center justify-center mb-3">07</span>
+                        <h3 class="font-display font-bold text-xs uppercase">Handover</h3>
+                        <p class="text-[11px] text-slate-300 mt-1">Ready for occupancy</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== COMPANY STATISTICS (EDITABLE PLACEHOLDERS) ==================== -->
+        <section class="py-16 bg-charcoal text-white border-y border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                    <div>
+                        <div class="font-display text-3xl sm:text-4xl font-extrabold text-gold">[00]+</div>
+                        <p class="text-xs uppercase tracking-widest text-slate-300 mt-2">Projects Completed</p>
+                    </div>
+                    <div>
+                        <div class="font-display text-3xl sm:text-4xl font-extrabold text-gold">[00]+</div>
+                        <p class="text-xs uppercase tracking-widest text-slate-300 mt-2">Happy Clients</p>
+                    </div>
+                    <div>
+                        <div class="font-display text-3xl sm:text-4xl font-extrabold text-gold">[00]+</div>
+                        <p class="text-xs uppercase tracking-widest text-slate-300 mt-2">Years of Experience</p>
+                    </div>
+                    <div>
+                        <div class="font-display text-3xl sm:text-4xl font-extrabold text-gold">[00]+</div>
+                        <p class="text-xs uppercase tracking-widest text-slate-300 mt-2">Team Members</p>
+                    </div>
+                </div>
+                <p class="text-center text-[11px] text-slate-500 mt-6">Placeholder values — replace with verified AR Construction figures.</p>
+            </div>
+        </section>
+
+        <!-- ==================== TESTIMONIALS (SAMPLE PLACEHOLDERS) ==================== -->
+        <section class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                    <span class="text-gold text-xs font-display font-bold uppercase tracking-[0.22em]">Client Feedback</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy mt-2 uppercase">Testimonials</h2>
+                    <p class="text-xs text-slate-500 mt-2">Sample placeholder reviews — replace with verified client testimonials.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 reveal">
+                    <blockquote class="p-8 rounded-2xl bg-surface border border-slate-200">
+                        <div class="text-gold text-sm mb-3">&#9733;&#9733;&#9733;&#9733;&#9733; <span class="text-slate-400 text-xs ml-1">(Sample)</span></div>
+                        <p class="text-charcoal text-base leading-relaxed">"AR Construction demonstrated remarkable professionalism, transparent costing, and high structural standards throughout our residential build."</p>
+                        <footer class="mt-5 font-display font-bold text-sm text-navy">Sample Client Name &bull; <span class="text-slate-500 font-sans font-normal">Residential Project</span></footer>
+                    </blockquote>
+                    <blockquote class="p-8 rounded-2xl bg-surface border border-slate-200">
+                        <div class="text-gold text-sm mb-3">&#9733;&#9733;&#9733;&#9733;&#9733; <span class="text-slate-400 text-xs ml-1">(Sample)</span></div>
+                        <p class="text-charcoal text-base leading-relaxed">"Their engineering team kept us informed at every stage and delivered our commercial space cleanly and right on schedule."</p>
+                        <footer class="mt-5 font-display font-bold text-sm text-navy">Sample Client Name &bull; <span class="text-slate-500 font-sans font-normal">Commercial Project</span></footer>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FINAL CTA ==================== -->
+        <section class="py-20 bg-navy text-white text-center">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight">
+                    Let's Build Something <span class="text-gold">Extraordinary</span> Together.
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg mt-4 max-w-2xl mx-auto">
+                    Have a construction project in mind? Connect with AR Construction and let us help bring your vision to life.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 mt-8">
+                    <a href="#contact" class="px-8 py-4 rounded-lg bg-gold hover:bg-gold-hover text-navy font-display font-bold text-xs uppercase tracking-wider transition-all">Request a Quote</a>
+                    <a href="#contact" class="px-8 py-4 rounded-lg border border-white/30 hover:bg-white/10 text-white font-display font-bold text-xs uppercase tracking-wider transition-all">Contact Our Team</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONTACT PAGE / INQUIRY SECTION ==================== -->
+        <section id="contact" class="py-24 bg-surface border-t border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl border border-slate-200 p-8 sm:p-12 reveal">
+                    <div class="text-center mb-10">
+                        <span class="text-gold text-xs font-display font-bold uppercase tracking-[0.22em]">Get In Touch</span>
+                        <h2 class="font-display text-3xl font-extrabold text-navy mt-2 uppercase">Request a Free Quote</h2>
+                        <p class="text-slate-600 text-sm mt-2">Fill out the details below and our engineering team will respond promptly.</p>
+                    </div>
+
+                    <form id="contact-form" class="space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-display font-bold uppercase text-navy mb-1.5">Full Name *</label>
+                                <input type="text" id="fullName" required placeholder="Your full name" class="w-full px-4 py-3 rounded-lg bg-surface border border-slate-200 focus:border-gold focus:outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-display font-bold uppercase text-navy mb-1.5">Email Address *</label>
+                                <input type="email" id="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-lg bg-surface border border-slate-200 focus:border-gold focus:outline-none text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-display font-bold uppercase text-navy mb-1.5">Phone Number *</label>
+                                <input type="tel" id="phone" required placeholder="+91 XXXXX XXXXX" class="w-full px-4 py-3 rounded-lg bg-surface border border-slate-200 focus:border-gold focus:outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-display font-bold uppercase text-navy mb-1.5">Project Type</label>
+                                <select id="projectType" class="w-full px-4 py-3 rounded-lg bg-surface border border-slate-200 focus:border-gold focus:outline-none text-sm">
+                                    <option>Residential Construction</option>
+                                    <option>Commercial Construction</option>
+                                    <option>Industrial Construction</option>
+                                    <option>Building Renovation</option>
+                                    <option>Interior Design &amp; Execution</option>
+                                    <option>Architectural Planning</option>
+                                    <option>Turnkey Solution</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-display font-bold uppercase text-navy mb-1.5">Project Location</label>
+                                <input type="text" id="location" placeholder="City / Area" class="w-full px-4 py-3 rounded-lg bg-surface border border-slate-200 focus:border-gold focus:outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-display font-bold uppercase text-navy mb-1.5">Estimated Budget</label>
+                                <input type="text" id="budget" placeholder="Optional estimate" class="w-full px-4 py-3 rounded-lg bg-surface border border-slate-200 focus:border-gold focus:outline-none text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-display font-bold uppercase text-navy mb-1.5">Message *</label>
+                            <textarea id="message" rows="4" required placeholder="Tell us about your project requirements..." class="w-full px-4 py-3 rounded-lg bg-surface border border-slate-200 focus:border-gold focus:outline-none text-sm resize-none"></textarea>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                            <button type="submit" class="flex-1 py-4 rounded-lg bg-navy hover:bg-gold hover:text-navy text-white font-display font-bold text-xs uppercase tracking-wider transition-all">
+                                Submit Inquiry
+                            </button>
+                            <a href="https://wa.me/910000000000?text=Hello%20AR%20Construction%2C%20I%20would%20like%20to%20discuss%20a%20construction%20project." target="_blank" rel="noopener"
+                               class="px-8 py-4 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-white font-display font-bold text-xs uppercase tracking-wider text-center transition-all">
+                                WhatsApp Us
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-charcoal text-slate-300 py-14 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <div class="md:col-span-2">
+                    <div class="font-display font-extrabold text-2xl text-white">AR <span class="text-gold">CONSTRUCTION</span></div>
+                    <p class="text-slate-400 text-sm mt-3 max-w-sm leading-relaxed">
+                        Building lasting structures through quality craftsmanship, innovative engineering, and transparent execution.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-display font-bold text-xs uppercase tracking-wider mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#home" class="hover:text-gold transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-gold transition-colors">About Us</a></li>
+                        <li><a href="#services" class="hover:text-gold transition-colors">Services</a></li>
+                        <li><a href="#projects" class="hover:text-gold transition-colors">Projects</a></li>
+                        <li><a href="#process" class="hover:text-gold transition-colors">Our Process</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-display font-bold text-xs uppercase tracking-wider mb-4">Contact Details</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li>[Company Office Address Placeholder]</li>
+                        <li>info@arconstruction-placeholder.com</li>
+                        <li>+91 [Phone Number Placeholder]</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 AR CONSTRUCTION. All rights reserved.</p>
+                <a href="#" class="hover:text-slate-300 transition-colors">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Integration Button -->
+    <a href="https://wa.me/910000000000?text=Hello%20AR%20Construction%2C%20I%20would%20like%20to%20inquire%20about%20a%20construction%20project."
+       target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+       class="fixed bottom-6 left-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#25D366] text-white shadow-2xl hover:scale-105 transition-transform">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+        <span class="font-display font-bold text-xs hidden sm:inline">WhatsApp</span>
+    </a>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none">
+        <div class="px-5 py-3.5 rounded-xl bg-navy text-white shadow-2xl border border-gold/40 flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
+            <span id="toast-text" class="text-sm font-medium">Inquiry prepared.</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // 1. Editable Services Data (9 Core Services)
+        const SERVICES = [
+            { title: "Residential Construction", desc: "Custom homes, luxury villas, and modern apartments crafted for comfort and durability." },
+            { title: "Commercial Construction", desc: "Office buildings, retail hubs, and business complexes built to international standards." },
+            { title: "Industrial Construction", desc: "Warehouses, factories, and heavy-duty structural facilities engineered for efficiency." },
+            { title: "Building Renovation", desc: "Structural upgrades, modern facades, and full-scale remodeling for existing properties." },
+            { title: "Interior Design & Execution", desc: "Functional, refined interior fit-outs uniting aesthetics with durable craftsmanship." },
+            { title: "Architectural Planning", desc: "Thoughtful spatial design, 3D visualization, and regulatory-ready blueprints." },
+            { title: "Civil Engineering", desc: "Soil assessment, structural analysis, drainage, and robust foundation engineering." },
+            { title: "Project Management", desc: "End-to-end scheduling, vendor coordination, cost control, and site supervision." },
+            { title: "Turnkey Construction", desc: "Single-point accountability from initial concept and approvals to final key handover." }
+        ];
+
+        const servicesGrid = document.getElementById('services-grid');
+        SERVICES.forEach((s, i) => {
+            const card = document.createElement('div');
+            card.className = "group p-7 rounded-2xl bg-white border border-slate-200/80 hover:border-gold hover:shadow-xl hover:-translate-y-1 transition-all duration-300 reveal";
+            card.innerHTML = `
+                <div class="w-11 h-11 rounded-lg bg-navy text-gold font-display font-extrabold text-sm flex items-center justify-center mb-5 group-hover:bg-gold group-hover:text-navy transition-colors">
+                    0${i + 1}
+                </div>
+                <h3 class="font-display text-lg font-bold text-navy mb-2">${s.title}</h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-5">${s.desc}</p>
+                <a href="#contact" class="inline-flex items-center gap-1.5 text-xs font-display font-bold uppercase tracking-wider text-gold hover:text-navy transition-colors">
+                    Learn More <span>&rarr;</span>
+                </a>
+            `;
+            servicesGrid.appendChild(card);
+        });
+
+        // 2. Editable Sample Projects Data with Category Filtering
+        const PROJECTS = [
+            { title: "Modern Residence (Sample)", category: "Residential", location: "Location TBD", desc: "Contemporary multi-level family residence with open-plan architecture.", img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" },
+            { title: "Corporate Office Block (Sample)", category: "Commercial", location: "Location TBD", desc: "Glass-facade commercial building designed for modern workspace efficiency.", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80" },
+            { title: "Logistics Warehouse (Sample)", category: "Industrial", location: "Location TBD", desc: "High-span steel-framed industrial storage and distribution facility.", img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80" },
+            { title: "Heritage Facade Remodel (Sample)", category: "Renovation", location: "Location TBD", desc: "Structural strengthening and modern interior refurbishment.", img: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80" },
+            { title: "Executive Lounge Fit-Out (Sample)", category: "Interior", location: "Location TBD", desc: "Bespoke timber, stone, and architectural lighting interior execution.", img: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80" },
+            { title: "Luxury Villa Concept (Sample)", category: "Residential", location: "Location TBD", desc: "Minimalist concrete and glass villa tailored for natural ventilation.", img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" }
+        ];
+
+        const projectsGrid = document.getElementById('projects-grid');
+        function renderProjects(filter = 'All') {
+            projectsGrid.innerHTML = '';
+            const items = filter === 'All' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+            items.forEach(p => {
+                const el = document.createElement('article');
+                el.className = "group rounded-2xl bg-surface border border-slate-200 overflow-hidden hover:shadow-xl transition-all duration-300";
+                el.innerHTML = `
+                    <div class="aspect-[4/3] overflow-hidden bg-slate-200">
+                        <img src="${p.img}" onerror="this.src='https://placehold.co/900x675/10243A/C99A45?text=${encodeURIComponent(p.category)}'" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between text-[11px] font-display font-bold uppercase tracking-wider text-gold mb-2">
+                            <span>${p.category}</span>
+                            <span class="text-slate-400 font-sans font-normal">${p.location}</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-navy">${p.title}</h3>
+                        <p class="text-slate-600 text-xs leading-relaxed mt-2 mb-4">${p.desc}</p>
+                        <a href="#contact" class="text-xs font-display font-bold uppercase tracking-wider text-navy hover:text-gold transition-colors">View Project &rarr;</a>
+                    </div>
+                `;
+                projectsGrid.appendChild(el);
+            });
+        }
+        renderProjects('All');
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-navy', 'text-white');
+                    b.classList.add('bg-surface', 'text-charcoal');
+                });
+                btn.classList.add('bg-navy', 'text-white');
+                btn.classList.remove('bg-surface', 'text-charcoal');
+                renderProjects(btn.dataset.filter);
+            });
+        });
+
+        // 3. Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const openIcon = document.getElementById('menu-open-icon');
+        const closeIcon = document.getElementById('menu-close-icon');
+        menuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            openIcon.classList.toggle('hidden', isHidden);
+            closeIcon.classList.toggle('hidden', !isHidden);
+        });
+        document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            openIcon.classList.remove('hidden');
+            closeIcon.classList.add('hidden');
+        }));
+
+        // 4. Scroll Reveal Observer
+        const revealObserver = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // 5. Contact Form Notice (Connects to backend endpoint when configured)
+        const toast = document.getElementById('toast');
+        const toastText = document.getElementById('toast-text');
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            toastText.textContent = "Connect this form to your email API or backend endpoint to receive inquiries.";
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none'), 4500);
+        });
+    </script>
+</body>
+</html>
